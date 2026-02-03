@@ -4,95 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A-Chat Web</title>
-    <style>
-        :root {
-            --ios-blue: #007AFF;
-            --ios-bg: #FFFFFF;
-            --ios-gray: #8E8E93;
-            --ios-light-gray: #F2F2F7;
-            --border: #D1D1D6;
-        }
-
-        body, html { 
-            height: 100%; margin: 0; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--ios-bg);
-            display: flex; justify-content: center;
-        }
-
-        .app-container { 
-            width: 100%; max-width: 800px; height: 100vh;
-            display: flex; flex-direction: column; background: var(--ios-bg);
-        }
-
-        .hidden { display: none !important; }
-
-        /* Шапка */
-        .header {
-            padding: 15px 20px;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 0.5px solid var(--border);
-            text-align: center; position: sticky; top: 0; z-index: 10;
-        }
-        .header h1 { margin: 0; font-size: 17px; font-weight: 600; }
-
-        /* Экраны */
-        .screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
-        .card { width: 100%; max-width: 320px; text-align: center; }
-
-        /* Иконка */
-        .app-icon {
-            width: 80px; height: 80px; background: var(--ios-blue);
-            border-radius: 18px; margin: 0 auto 20px;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 10px 20px rgba(0,122,255,0.2);
-        }
-
-        input { 
-            width: 100%; padding: 14px; margin: 8px 0; 
-            border: 1px solid var(--border); border-radius: 12px; 
-            background: var(--ios-light-gray); outline: none; font-size: 16px;
-            box-sizing: border-box;
-        }
-
-        button { 
-            width: 100%; padding: 14px; margin-top: 10px;
-            border: none; border-radius: 12px; 
-            background: var(--ios-blue); color: white;
-            font-size: 16px; font-weight: 600; cursor: pointer;
-        }
-        button.secondary { background: none; color: var(--ios-blue); }
-
-        /* Чат */
-        #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 4px; }
-        
-        .msg { padding: 8px 16px; border-radius: 20px; font-size: 16px; max-width: 75%; line-height: 1.4; }
-        .sent { align-self: flex-end; background: var(--ios-blue); color: white; border-bottom-right-radius: 4px; }
-        .received { align-self: flex-start; background: #E9E9EB; color: black; border-bottom-left-radius: 4px; }
-        .system { align-self: center; font-size: 12px; color: var(--ios-gray); margin: 10px 0; }
-        .sender-name { font-size: 11px; color: var(--ios-gray); margin: 4px 12px 2px; }
-
-        /* Панель ввода */
-        .input-bar {
-            padding: 10px 15px 30px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            border-top: 0.5px solid var(--border);
-            display: flex; gap: 10px; align-items: center;
-        }
-        #msg-input { border-radius: 20px; margin: 0; background: #fff; flex: 1; }
-        .send-btn { 
-            width: 32px; height: 32px; border-radius: 50%; 
-            background: var(--ios-blue); display: flex; align-items: center; 
-            justify-content: center; min-width: 32px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="app-container">
-        <div class="header" id="nav-title">A-Chat</div>
+        <div class="header">
+            <h1 id="nav-title">Добро пожаловать!</h1>
+            <button id="copy-id-btn" class="copy-btn hidden" onclick="copyRoomID()">Copy ID</button>
+        </div>
 
         <div id="view-start" class="screen">
             <div class="card">
@@ -101,7 +21,7 @@
                         <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
                     </svg>
                 </div>
-                <h2 style="margin-bottom: 30px;">A-Chat Web</h2>
+                <h2 style="margin-bottom: 15px;">A-Chat Web</h2>
                 <button onclick="createRoom()">Создать чат</button>
                 <button class="secondary" onclick="showJoinForm()">Войти по ID</button>
             </div>
@@ -109,7 +29,7 @@
 
         <div id="view-login" class="screen hidden">
             <div class="card">
-                <input type="text" id="room-id" placeholder="ID комнаты (например: A1B2C3)">
+                <input type="text" id="room-id" placeholder="ID">
                 <input type="text" id="user-name" placeholder="Ваше имя">
                 <button onclick="joinRoom()">Войти</button>
                 <button class="secondary" onclick="location.reload()">Отмена</button>
@@ -121,7 +41,7 @@
             <div class="input-bar">
                 <input type="text" id="msg-input" placeholder="Сообщение.." onkeypress="if(event.key==='Enter')sendMsg()">
                 <button class="send-btn" onclick="sendMsg()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
                 </button>
             </div>
         </div>
@@ -131,33 +51,59 @@
     <script>
         const socket = io();
         let myName = "";
+        let currentRoomID = "";
+        let isCreatingMode = false;
 
-        function createRoom() { socket.emit('create_room'); }
+        function generateRandomID() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
 
-        socket.on('room_created', (id) => {
+        function createRoom() {
+            const randomId = generateRandomID();
+            isCreatingMode = true; 
+            
+            document.getElementById('room-id').value = randomId;
+            document.getElementById('room-id').classList.add('hidden'); 
+            document.getElementById('nav-title').innerText = "Новый чат: " + randomId;
+            
             showJoinForm();
-            document.getElementById('room-id').value = id;
-            document.getElementById('nav-title').innerText = "Новый чат";
-        });
+        }
 
         function showJoinForm() {
             document.getElementById('view-start').classList.add('hidden');
             document.getElementById('view-login').classList.remove('hidden');
+            document.getElementById('user-name').focus();
         }
 
         function joinRoom() {
-            const roomId = document.getElementById('room-id').value;
-            myName = document.getElementById('user-name').value;
-            if(roomId && myName) socket.emit('join_room', { roomId, name: myName });
+            const roomId = document.getElementById('room-id').value.trim();
+            myName = document.getElementById('user-name').value.trim();
+            if(roomId && myName) {
+                socket.emit('join_room', { roomId, name: myName, isCreating: isCreatingMode });
+            } else {
+                alert("Заполните ID и имя");
+            }
         }
 
         socket.on('success_join', (id) => {
+            currentRoomID = id;
             document.getElementById('view-login').classList.add('hidden');
             document.getElementById('view-chat').classList.remove('hidden');
             document.getElementById('nav-title').innerText = "ID: " + id;
+            document.getElementById('copy-id-btn').classList.remove('hidden');
         });
 
-        socket.on('error_message', (msg) => alert(msg));
+        socket.on('error_message', (msg) => {
+            alert(msg);
+            isCreatingMode = false;
+        });
+
+        function copyRoomID() {
+            navigator.clipboard.writeText(currentRoomID);
+            const btn = document.getElementById('copy-id-btn');
+            btn.innerText = "Успех!";
+            setTimeout(() => btn.innerText = "Скопировать", 2000);
+        }
 
         function sendMsg() {
             const input = document.getElementById('msg-input');
@@ -182,7 +128,6 @@
             const div = document.createElement('div');
             div.className = `msg ${isSystem ? 'system' : (isMine ? 'sent' : 'received')}`;
             div.innerText = data.text;
-            
             msgArea.appendChild(div);
             msgArea.scrollTop = msgArea.scrollHeight;
         });
